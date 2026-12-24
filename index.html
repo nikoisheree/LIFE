@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFE — Interactive Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="atmosphere-day">
+  <!-- Simulator Toolbar (outside phone frame) -->
+  <div class="toolbar" aria-label="Simulator controls">
+    <span class="toolbar-badge">LIFE · RM</span>
+    <button type="button" id="tbThemeBtn" title="Toggle light/dark mode">🌙 Dark</button>
+    <button type="button" id="tbAtmosBtn" title="Cycle time-of-day atmosphere">☀️ Day</button>
+    <button type="button" id="tbSplashBtn" title="Replay splash animation">✨ Splash</button>
+    <button type="button" id="tbLockBtn" title="Lock screen">🔒 Lock</button>
+    <button type="button" id="tbResetBtn" title="Reset sample data">↺ Reset</button>
+  </div>
+
+  <!-- Phone Frame -->
+  <main class="phone" id="phoneFrame">
+    <!-- Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span id="statusClock">9:41</span>
+      <span class="dynamic-island"></span>
+      <span class="status-icons">
+        <span>5G</span>
+        <span>▮▮▮</span>
+        <span>92%</span>
+      </span>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="app-bar" id="appBar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◎</div>
+        <div style="min-width:0;">
+          <div class="app-title" id="appTitle">LIFE</div>
+          <div class="app-subtitle" id="appSubtitle">Calm forecast · MY</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnTheme" title="Toggle Light / Dark" aria-label="Toggle Light or Dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnNotif" title="Alerts inbox" aria-label="Open notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge hidden" id="notifBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnHistory" title="Completed history" aria-label="Completed history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnProfile" title="Profile &amp; preferences" aria-label="Profile and preferences">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Screen Viewport -->
+    <section class="screen" id="screenScroll">
+      <!-- Tab 1: Radar -->
+      <div id="view-radar">
+        <!-- Hero Radar Card -->
+        <div class="hero" id="radarHero">
+          <div class="hero-top">
+            <div class="hero-info">
+              <div class="hero-greeting" id="heroGreeting">Good day, Niko</div>
+              <div class="calm-score">
+                <span class="calm-num" id="calmScoreNum">88</span>
+                <span class="calm-unit">/ 100 Calm</span>
+              </div>
+              <div class="hero-summary" id="heroSummary">Loading your upcoming renewals…</div>
+              <div class="hero-badges hero-pills">
+                <span class="xp-badge" id="xpBadge">🛡️ Scout · 140 XP</span>
+                <span class="mini-pill" id="streakBadge">🔥 6d</span>
+                <span class="mini-pill" id="heroTotalPill">RM 0</span>
+              </div>
+            </div>
+            <div class="radar-wrap" id="radarWrap" aria-label="Live LIFE radar sweep">
+              <svg class="radar-svg" viewBox="0 0 140 140" id="radarSvg" role="img" aria-label="Upcoming items overview">
+                <defs>
+                  <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Range rings & crosshairs -->
+                <circle class="radar-ring" cx="70" cy="70" r="62" />
+                <circle class="radar-ring" cx="70" cy="70" r="42" />
+                <circle class="radar-ring" cx="70" cy="70" r="22" />
+                <line class="radar-cross" x1="70" y1="8" x2="70" y2="132" />
+                <line class="radar-cross" x1="8" y1="70" x2="132" y2="70" />
+                <!-- Expanding sonar ping waves -->
+                <circle class="sonar-wave" cx="70" cy="70" r="62" />
+                <circle class="sonar-wave delay" cx="70" cy="70" r="62" />
+                <!-- Rotating sweep beam (synced via JS for exact blip ping timing) -->
+                <g id="sweepGroup" style="color: var(--primary);">
+                  <path d="M70 70 L70 8 A62 62 0 0 1 114 26 Z" fill="url(#sweepGrad)" />
+                  <line x1="70" y1="70" x2="70" y2="8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+                </g>
+                <!-- Center dot -->
+                <circle cx="70" cy="70" r="3.2" fill="var(--primary)" />
+                <!-- Dynamic blips layer -->
+                <g id="radarBlips"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 30-Day Horizon Strip -->
+          <div class="horizon">
+            <div class="horizon-header">
+              <span>30-Day Horizon</span>
+              <span id="horizonCount">0 due</span>
+            </div>
+            <div class="horizon-strip" id="horizonStrip" aria-label="Next 30 days due dates"></div>
+            <div class="horizon-legend">
+              <span>Today</span>
+              <span>+10d</span>
+              <span>+20d</span>
+              <span>+30d</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rotating Digest Tip Bar -->
+        <div class="digest-bar" id="digestBar" role="status" aria-live="polite">
+          <span class="digest-dot" aria-hidden="true"></span>
+          <span class="digest-tip" id="digestTip">Swipe right on any card to mark complete and earn XP.</span>
+          <button type="button" class="card-btn" id="nextTipBtn" title="Next tip" aria-label="Next tip">↻</button>
+        </div>
+
+        <!-- Live Search Bar -->
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" class="search-input" id="searchInput" placeholder="Search bills, road tax, passport…" autocomplete="off" />
+          <button type="button" class="search-clear hidden" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="chips" id="categoryChips" role="tablist" aria-label="Filter by category"></div>
+
+        <!-- Grouped Item Lists -->
+        <div id="radarListContainer"></div>
+      </div>
+
+      <!-- Tab 2: Calendar -->
+      <div id="view-calendar" class="hidden"></div>
+
+      <!-- Tab 3: Vault -->
+      <div id="view-vault" class="hidden"></div>
+
+      <!-- Tab 4: Insights -->
+      <div id="view-insights" class="hidden"></div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button type="button" class="fab" id="fabAdd" aria-label="Add new admin item">
+      <span aria-hidden="true">＋</span>
+      <span>Add</span>
+    </button>
+
+    <!-- 4-Tab Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-btn active" data-tab="radar" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">◎</span>
+        <span class="nav-label">Radar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="calendar">
+        <span class="nav-icon" aria-hidden="true">▦</span>
+        <span class="nav-label">Calendar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="vault">
+        <span class="nav-icon" aria-hidden="true">◈</span>
+        <span class="nav-label">Vault</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="insights">
+        <span class="nav-icon" aria-hidden="true">◔</span>
+        <span class="nav-label">Insights</span>
+      </button>
+    </nav>
+
+    <!-- Gliding Welcome Banner -->
+    <div class="welcome-banner" id="welcomeBanner" role="status" aria-live="polite"></div>
+
+    <!-- Confetti Sparks Layer -->
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <!-- Snackbar (with Undo action) -->
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+      <span id="snackbarText">Saved</span>
+      <button type="button" class="snackbar-action hidden" id="snackbarAction">Undo</button>
+    </div>
+
+    <!-- Notification Drawer Backdrop & Container -->
+    <div class="notif-backdrop" id="notifBackdrop"></div>
+    <aside class="notif-drawer" id="notifDrawer" aria-label="Escalating alerts inbox"></aside>
+
+    <!-- Add / Edit Item Bottom Sheet -->
+    <div class="sheet-backdrop" id="itemSheetBackdrop" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemSheetTitle">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="itemSheetTitle">Add Reminder</h2>
+          <button type="button" class="icon-btn" data-close-sheet="itemSheetBackdrop" aria-label="Close">✕</button>
+        </div>
+        <form id="itemForm" class="sheet-body">
+          <input type="hidden" id="itemId" />
+
+          <button type="button" class="ai-scan-trigger" id="btnAiScan">
+            <span>✦</span>
+            <span>AI Scan Bill (TNB / Road Tax / Fibre)</span>
+          </button>
+
+          <div class="field">
+            <label>Quick Malaysian Presets</label>
+            <div class="preset-chips" id="presetChips"></div>
+          </div>
+
+          <div class="field">
+            <label for="fTitle">Title</label>
+            <input type="text" id="fTitle" placeholder="e.g. TNB Electricity Bill" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fCategory">Category</label>
+              <select id="fCategory">
+                <option value="Utilities">Utilities</option>
+                <option value="Vehicle">Vehicle</option>
+                <option value="Insurance">Insurance</option>
+                <option value="Telco">Telco</option>
+                <option value="Housing">Housing</option>
+                <option value="Finance">Finance</option>
+                <option value="Documents">Documents</option>
+                <option value="Tech">Tech</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDueDate">Due Date</label>
+              <input type="date" id="fDueDate" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fCost">Estimated Cost</label>
+              <input type="number" id="fCost" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <div class="field">
+              <label for="fRecurrence">Recurrence</label>
+              <select id="fRecurrence">
+                <option value="once">One-time</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="semi-annual">Every 6 months</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Priority</label>
+            <input type="hidden" id="fPriority" value="normal" />
+            <div class="priority-pills" id="priorityPills" role="radiogroup" aria-label="Priority level">
+              <button type="button" class="priority-pill low" data-priority="low">Low</button>
+              <button type="button" class="priority-pill normal active" data-priority="normal">Normal</button>
+              <button type="button" class="priority-pill high" data-priority="high">High</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fPayMethod">Payment Method</label>
+              <select id="fPayMethod">
+                <option value="Manual FPX">Manual FPX</option>
+                <option value="Auto-Debit">Auto-Debit</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Maybank">Maybank</option>
+                <option value="CIMB">CIMB</option>
+                <option value="TNG eWallet">TNG eWallet</option>
+                <option value="Cash / Other">Cash / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fLeadDays">Lead Notice (days)</label>
+              <input type="number" id="fLeadDays" min="0" max="120" value="7" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lead-chips" id="leadChips" aria-label="Quick lead notice">
+              <button type="button" class="lead-chip" data-lead="1">1d</button>
+              <button type="button" class="lead-chip" data-lead="3">3d</button>
+              <button type="button" class="lead-chip active" data-lead="7">7d</button>
+              <button type="button" class="lead-chip" data-lead="14">14d</button>
+              <button type="button" class="lead-chip" data-lead="30">30d</button>
+            </div>
+          </div>
+
+          <div class="toggle-row autopay-row">
+            <span>Auto-debit enabled</span>
+            <button type="button" class="switch" id="swAutopay" role="switch" aria-checked="false" aria-label="Auto-debit enabled"></button>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fProvider">Provider / Note Tag</label>
+              <input type="text" id="fProvider" placeholder="e.g. JPJ / Unifi / AIA" />
+            </div>
+            <div class="field">
+              <label for="fUrl">Portal / Bill Link</label>
+              <input type="url" id="fUrl" placeholder="https://mytnb.com.my" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fNotes">Notes</label>
+            <textarea id="fNotes" placeholder="Policy number, account ref, or reminder details…"></textarea>
+          </div>
+        </form>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-danger hidden" id="btnDeleteItem">Delete</button>
+          <button type="button" class="btn btn-secondary" data-close-sheet="itemSheetBackdrop">Cancel</button>
+          <button type="submit" form="itemForm" class="btn btn-primary" id="btnSaveItem">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Vault Card Bottom Sheet -->
+    <div class="sheet-backdrop" id="vaultSheetBackdrop" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vaultSheetTitle">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="vaultSheetTitle">Add Vault Card</h2>
+          <button type="button" class="icon-btn" data-close-sheet="vaultSheetBackdrop" aria-label="Close">✕</button>
+        </div>
+        <form id="vaultForm" class="sheet-body">
+          <div class="field">
+            <label for="vTitle">Card Title</label>
+            <input type="text" id="vTitle" placeholder="e.g. Medical Takaful Card" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="vSubtitle">Issuer / Label</label>
+              <input type="text" id="vSubtitle" placeholder="e.g. PruBSN / JPJ" />
+            </div>
+            <div class="field">
+              <label for="vType">Card Theme</label>
+              <select id="vType">
+                <option value="roadtax">Teal (Road Tax)</option>
+                <option value="warranty">Navy (Warranty)</option>
+                <option value="passport">Burgundy (Passport)</option>
+                <option value="fibre">Forest (Fibre/Home)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vNumber">Policy / Account / Doc Number</label>
+            <input type="text" id="vNumber" placeholder="e.g. POL-2026-8841-MY" required />
+          </div>
+          <div class="field">
+            <label for="vExpiry">Expiry / Renewal Date</label>
+            <input type="date" id="vExpiry" />
+          </div>
+        </form>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-secondary" data-close-sheet="vaultSheetBackdrop">Cancel</button>
+          <button type="submit" form="vaultForm" class="btn btn-primary">Add Card</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile & Preferences Bottom Sheet -->
+    <div class="sheet-backdrop" id="profileSheetBackdrop" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileSheetTitle">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="profileSheetTitle">Profile &amp; Preferences</h2>
+          <button type="button" class="icon-btn" data-close-sheet="profileSheetBackdrop" aria-label="Close">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div class="field">
+            <label for="pName">Display Name</label>
+            <input type="text" id="pName" placeholder="Niko" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pCurrency">Currency</label>
+              <select id="pCurrency">
+                <option value="MYR">RM (MYR)</option>
+                <option value="USD">$ (USD)</option>
+                <option value="SGD">S$ (SGD)</option>
+                <option value="EUR">€ (EUR)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pAtmosphere">Atmosphere</label>
+              <select id="pAtmosphere">
+                <option value="auto">Auto (Time of day)</option>
+                <option value="morning">Morning</option>
+                <option value="day">Day</option>
+                <option value="night">Night</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pIncome">Monthly Income (RM)</label>
+            <input type="number" id="pIncome" min="0" step="100" placeholder="4500" />
+          </div>
+
+          <div class="toggle-row">
+            <span>Dark Mode</span>
+            <button type="button" class="switch" id="swDark" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+          </div>
+
+          <div class="toggle-row">
+            <span>Completion Chimes</span>
+            <button type="button" class="switch on" id="swSound" role="switch" aria-checked="true" aria-label="Sound effects"></button>
+          </div>
+
+          <div class="field">
+            <label>Guide &amp; Data Backup</label>
+            <div class="data-actions" style="margin-bottom:8px;">
+              <button type="button" class="btn btn-secondary" id="btnReplayGuide" style="grid-column:1 / -1;">◎ Replay guide</button>
+            </div>
+            <div class="data-actions">
+              <button type="button" class="btn btn-secondary" id="btnExportJson">↓ Export JSON</button>
+              <button type="button" class="btn btn-secondary" id="btnImportJson">↑ Import JSON</button>
+            </div>
+            <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-danger" id="btnLockSignOut">🔒 Lock / Sign out</button>
+          <button type="button" class="btn btn-primary" id="btnSavePrefs">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed History Bottom Sheet -->
+    <div class="sheet-backdrop" id="historySheetBackdrop" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="historySheetTitle">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="historySheetTitle">Completed History</h2>
+          <button type="button" class="icon-btn" data-close-sheet="historySheetBackdrop" aria-label="Close">✕</button>
+        </div>
+        <div class="sheet-body" id="historyList"></div>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-secondary" id="btnClearHistory">Clear Completed</button>
+          <button type="button" class="btn btn-primary" data-close-sheet="historySheetBackdrop">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth / Onboarding / PIN Overlay Container (populated by window.AuthUI) -->
+    <div id="authContainer"></div>
+  </main>
+
+  <!-- Classic Scripts (zero ES module imports/exports, file:// safe in Chrome) -->
+  <script src="auth.js"></script>
+  <script src="features.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
