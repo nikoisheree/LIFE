@@ -1,0 +1,19 @@
+{
+  "name": "LIFE",
+  "short_name": "LIFE",
+  "description": "Calm, offline-first life admin radar for Malaysia (RM).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1312",
+  "theme_color": "#174a4f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
