@@ -658,9 +658,31 @@
     var onCopy = typeof opts.onCopy === 'function' ? opts.onCopy : null;
     var onAddVault = typeof opts.onAddVault === 'function' ? opts.onAddVault : null;
 
-    var cards = Array.isArray(vaultItems) && vaultItems.length > 0
-      ? vaultItems
-      : DEFAULT_VAULT_ITEMS;
+    var cards = Array.isArray(vaultItems) ? vaultItems : [];
+
+    if (!cards.length) {
+      container.innerHTML =
+        '<div class="ev-root">' +
+          '<div class="ev-card-title" style="margin:2px 2px 0;">' +
+            '<div>' +
+              '<div style="font-size:16px;font-weight:800;">Digital Vault</div>' +
+              '<div class="ev-sub">Store important policy &amp; account numbers locally</div>' +
+            '</div>' +
+            '<button type="button" class="ev-btn primary" data-add-vault="1">+ Add</button>' +
+          '</div>' +
+          '<div class="ev-card" style="text-align:center;padding:28px 20px;">' +
+            '<div style="font-size:15px;font-weight:700;margin-bottom:6px;">Your Vault is empty</div>' +
+            '<div class="ev-sub" style="margin-bottom:14px;">Save road tax policies, warranties, passport details, or fibre account numbers here.</div>' +
+            '<button type="button" class="ev-btn primary" data-add-vault="1">+ Add first card</button>' +
+          '</div>' +
+        '</div>';
+      container.querySelectorAll('[data-add-vault]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (onAddVault) onAddVault();
+        });
+      });
+      return;
+    }
 
     var cardsHtml = cards.map(function (card, idx) {
       var grad = card.gradient || card.color || VAULT_GRADIENTS[idx % VAULT_GRADIENTS.length];

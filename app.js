@@ -123,164 +123,17 @@
 
   function createDefaultState() {
     return {
-      userName: 'Niko',
+      userName: '',
       currency: 'MYR',
-      monthlyIncome: 4500,
+      monthlyIncome: 0,
       dark: false,
       atmosphere: 'auto',
       sound: true,
-      xp: 140,
-      streak: 6,
-      items: [
-        {
-          id: 'it_tnb',
-          title: 'TNB Electricity Bill',
-          category: 'Utilities',
-          dueDateIso: addDaysIso(-1),
-          leadDays: 5,
-          recurrence: 'monthly',
-          estimatedCost: 168.40,
-          provider: 'Tenaga Nasional',
-          notes: 'Account #2201-8841-9902 · Auto-pay disabled',
-          completed: false
-        },
-        {
-          id: 'it_unifi',
-          title: 'Unifi Home Fibre 300Mbps',
-          category: 'Telco',
-          dueDateIso: addDaysIso(2),
-          leadDays: 5,
-          recurrence: 'monthly',
-          estimatedCost: 139,
-          provider: 'TM Unifi',
-          notes: 'Monthly broadband bill for Shah Alam home',
-          completed: false
-        },
-        {
-          id: 'it_roadtax',
-          title: 'Honda City Road Tax & Takaful',
-          category: 'Vehicle',
-          dueDateIso: addDaysIso(6),
-          leadDays: 30,
-          recurrence: 'yearly',
-          estimatedCost: 1245,
-          provider: 'JPJ / Etiqa',
-          notes: 'Plate VKL 4821 · Check NCD 55% before renewal',
-          completed: false
-        },
-        {
-          id: 'it_cukai',
-          title: 'Assessment Tax (Cukai Pintu)',
-          category: 'Housing',
-          dueDateIso: addDaysIso(12),
-          leadDays: 14,
-          recurrence: 'semi-annual',
-          estimatedCost: 420,
-          provider: 'MBPJ',
-          notes: 'First half assessment cycle',
-          completed: false
-        },
-        {
-          id: 'it_dental',
-          title: 'Annual Dental Check-up',
-          category: 'Health',
-          dueDateIso: addDaysIso(18),
-          leadDays: 7,
-          recurrence: 'yearly',
-          estimatedCost: 220,
-          provider: 'Klinik Pergigian Damai',
-          notes: 'Claimable under medical relief',
-          completed: false
-        },
-        {
-          id: 'it_laptop',
-          title: 'MacBook Pro Warranty Renewal',
-          category: 'Tech',
-          dueDateIso: addDaysIso(24),
-          leadDays: 14,
-          recurrence: 'yearly',
-          estimatedCost: 499,
-          provider: 'AppleCare+',
-          notes: 'Serial: C02Y91K8MD6R',
-          completed: false
-        },
-        {
-          id: 'it_water',
-          title: 'Air Selangor Water Bill',
-          category: 'Utilities',
-          dueDateIso: addDaysIso(3),
-          leadDays: 5,
-          recurrence: 'monthly',
-          estimatedCost: 34.50,
-          provider: 'Air Selangor',
-          notes: 'Paid monthly via JomPAY',
-          completed: false
-        },
-        {
-          id: 'it_passport',
-          title: 'Malaysian Passport Renewal',
-          category: 'Documents',
-          dueDateIso: addDaysIso(58),
-          leadDays: 60,
-          recurrence: 'once',
-          estimatedCost: 200,
-          provider: 'Jabatan Imigresen',
-          notes: 'Renew before Bali trip',
-          completed: false
-        }
-      ],
-      history: [
-        {
-          id: 'hist_1',
-          title: 'Indah Water Sewerage',
-          category: 'Utilities',
-          dueDateIso: addDaysIso(-12),
-          completedAt: addDaysIso(-13),
-          estimatedCost: 48,
-          recurrence: 'semi-annual',
-          provider: 'IWK',
-          notes: 'Paid via online banking',
-          completed: true
-        }
-      ],
-      vaultItems: [
-        {
-          id: 'v_roadtax',
-          title: 'Road Tax & Takaful',
-          subtitle: 'Honda City · VKL 4821',
-          type: 'roadtax',
-          label: 'JPJ / Etiqa',
-          number: 'ETQ-2026-88412-MY',
-          expiry: addDaysIso(195)
-        },
-        {
-          id: 'v_warranty',
-          title: 'Laptop Warranty',
-          subtitle: 'MacBook Pro 14" · AppleCare+',
-          type: 'warranty',
-          label: 'Tech Protection',
-          number: 'C02Y91K8MD6R',
-          expiry: addDaysIso(320)
-        },
-        {
-          id: 'v_passport',
-          title: 'Malaysian Passport',
-          subtitle: 'Primary Travel Document',
-          type: 'passport',
-          label: 'JIM Malaysia',
-          number: 'A58291403',
-          expiry: addDaysIso(420)
-        },
-        {
-          id: 'v_fibre',
-          title: 'Home Fibre Account',
-          subtitle: 'TM Unifi 300Mbps',
-          type: 'fibre',
-          label: 'Broadband',
-          number: '1009-4482-7710',
-          expiry: addDaysIso(2)
-        }
-      ]
+      xp: 0,
+      streak: 0,
+      items: [],
+      history: [],
+      vaultItems: []
     };
   }
 
@@ -308,7 +161,7 @@
           return Object.assign({}, base, parsed, {
             items: parsed.items,
             history: Array.isArray(parsed.history) ? parsed.history : [],
-            vaultItems: Array.isArray(parsed.vaultItems) ? parsed.vaultItems : base.vaultItems
+            vaultItems: Array.isArray(parsed.vaultItems) ? parsed.vaultItems : []
           });
         }
       }
