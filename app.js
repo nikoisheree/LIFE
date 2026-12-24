@@ -331,7 +331,7 @@
     var val = Number(amountMYR) || 0;
     var converted = val * cfg.rate;
     var formatted = converted.toLocaleString(cfg.locale, {
-      minimumFractionDigits: converted % 1 === 0 ? 0 : 2,
+      minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
     return cfg.symbol + ' ' + formatted;
