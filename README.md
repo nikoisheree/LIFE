@@ -1,6 +1,15 @@
-# LIFE — Calm Life Admin Radar (Interactive Preview)
+# LIFE
 
-An interactive mobile-frame preview of **LIFE**, a calm, offline-first life admin radar tailored for **Malaysia (`RM`)**.
+A calm, offline-first life admin radar for **Malaysia (`RM`)**.
+
+## Download Android App
+[![Download LIFE.apk](https://img.shields.io/badge/Download-LIFE.apk-174a4f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/nikoisheree/LIFE/raw/main/LIFE.apk)
+
+- Direct download: **[LIFE.apk](https://github.com/nikoisheree/LIFE/raw/main/LIFE.apk)** (`16 MB`)
+- Tap the downloaded file on your Android phone → allow *"Install unknown apps"* if prompted → **Install**.
+
+## Live Web App (PWA)
+Open **[https://nikoisheree.github.io/LIFE/](https://nikoisheree.github.io/LIFE/)** on Android, iPhone, or PC and tap **Add to Home Screen / Install app** *(enable **Settings → Pages → `main` / `(root)`** once)*.
 
 ## Features
 - **Open-app Splash Animation** — concentric radar rings, rotating sweep beam, glowing blips, and letter-by-letter `LIFE` wordmark.
@@ -12,9 +21,3 @@ An interactive mobile-frame preview of **LIFE**, a calm, offline-first life admi
 - **Insights Tab** — Admin Shield XP rank, category spend donut chart, **Monthly Salary / Income (`RM`)**, and **12-Month RM Forecast** with Buffer % slider.
 - **AI Bill Scan** — laser scan animation extracting fields from sample Malaysian bills.
 - **Local-First** — saves to `localStorage` with JSON export/import and Light/Dark + time-of-day themes.
-
-## Run Locally
-Open `index.html` directly in Chrome or any modern browser (no build step or server required).
-
-## Host with GitHub Pages
-In your repository **Settings → Pages**, select branch `main` and folder `/ (root)`.
